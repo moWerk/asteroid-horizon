@@ -3,7 +3,7 @@
 
 Name:       harbour-asteroid-horizon
 Summary:    Horizon, a level and angle meter
-Version:    1.2.0
+Version:    1.3.0
 Release:    1
 License:    GPLv3+
 URL:        https://github.com/moWerk/asteroid-horizon
@@ -11,7 +11,6 @@ Source0:    %{name}-%{version}.tar.bz2
 BuildArch:  noarch
 Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   libsailfishapp-launcher
-Requires:   qt5-qtgraphicaleffects
 Requires:   libkeepalive
 Requires:   nemo-qml-plugin-systemsettings
 Requires:   qt5-qtdeclarative-import-sensors

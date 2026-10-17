@@ -16,6 +16,6 @@ for(size, $$list(86x86 108x108 128x128 172x172)) {
 }
 
 DISTFILES += qml/$${TARGET}.qml \
-    $$files(qml/game/*) \
+    $$files(qml/pages/*) \
     rpm/$${TARGET}.spec \
     $${TARGET}.desktop
