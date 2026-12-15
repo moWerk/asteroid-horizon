@@ -82,15 +82,17 @@ Page {
     // recording on the C2 (author, 2026-10-17) the angle from flat stayed
     // between 66° and 89° while horizon mode was in use.
     property bool horizonMode: false
+    readonly property real horizonEnterDeg: 60
+    readonly property real horizonExitDeg:  20
     property real horizonRoll: Math.atan2(smoothedX, smoothedY) * 180 / Math.PI
     property real tiltFromFlat: Math.atan2(Math.sqrt(smoothedX * smoothedX + smoothedY * smoothedY),
                                            Math.abs(smoothedZ)) * 180 / Math.PI
 
     onPitchChanged: {
         if (userZero) return
-        if (!horizonMode && Math.abs(pitch) > 60 && axisLock === 0 && !frozen) horizonMode = true
+        if (!horizonMode && Math.abs(pitch) > horizonEnterDeg && axisLock === 0 && !frozen) horizonMode = true
     }
-    onTiltFromFlatChanged: if (horizonMode && tiltFromFlat < 20) horizonMode = false
+    onTiltFromFlatChanged: if (horizonMode && tiltFromFlat < horizonExitDeg) horizonMode = false
 
     // --- Axis snap-lock: 0=none, 1=X (dot moves only horizontally), 2=Y (dot moves only vertically) ---
     property int axisLock: 0
@@ -178,8 +180,6 @@ Page {
         // released in the background, so other apps get the camera and the
         // cover does not keep it busy; the one slow start is on returning
         cameraState: Qt.application.active ? Camera.ActiveState : Camera.UnloadedState
-        onCameraStatusChanged: console.log("HORIZON camera status " + cameraStatus
-                                           + " orientation " + orientation)
         onErrorStringChanged: if (errorString !== "") console.log("HORIZON camera error: " + errorString)
     }
 
