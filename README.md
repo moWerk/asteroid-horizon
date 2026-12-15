@@ -81,7 +81,7 @@ Held upright, tilted more than 60° towards you, Horizon switches to
 horizon mode as before, and now the back camera's picture is the
 background behind the horizon line, so the line can be laid against
 the real world. Below 50° it goes back to the level on the green
-background.
+background (since 1.3.0: only within 20° of lying flat, see below).
 
 The switch has to be quick, so the camera is not started and stopped
 with it: it runs as long as the app is in front, and the level's
@@ -173,3 +173,14 @@ Jolla 1 (3.4).
 Disclosure: LLMGD-3 · origin O1 (prompted by a forum post; layout and switching rule set by the author from his own recording; LLM-implemented; used by the author on a Jolla C2; self-graded)
 LLMGD: v0.3; assurance=A3; flags=U,T; origin={O0:.5,O1:.5}; origin_headline=O1; scope=code+packaging+docs; graded-by=claude-opus-5-5; retrieval=author-side
 ```
+
+## Credits
+
+- Horizon began as an [AsteroidOS](https://asteroidos.org/) watch app by
+  the author; the watch version is on the `main` branch.
+- App developer **poetaster** pointed out that these ports need no
+  compiled code (1.2.0, pure QML).
+- Forum user **nthn** pointed out that Silica is more than a transparent
+  theme (1.3.0, Silica controls).
+
+Release history: [CHANGELOG.md](CHANGELOG.md).

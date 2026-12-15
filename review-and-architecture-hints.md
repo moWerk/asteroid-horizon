@@ -8,7 +8,7 @@ The app is the AsteroidOS watch app on `main`. This branch forks from it at `333
 
     git diff 3339b36 sailfishos -- qml src rpm '*.pro' '*.desktop'
 
-Many port edits carry a `SailfishOS:` comment, but not all of them. Each commit message says what changed, why, and what was not checked, and ends with an LLMGD line grading it.
+Since the 1.3.0 rewrite the QML carries no `SailfishOS:` markers; the whole branch is the port. Each commit message says what changed, why, and what was not checked, and ends with an LLMGD line grading it.
 
 Up to 1.2.0 the watch QML ran inside a Silica page through small stand-ins for the AsteroidOS controls; 1.3.0 replaced them with Silica's own components.
 
@@ -17,7 +17,7 @@ The port was written by an LLM (Claude), directed and tested by the author, who 
 ## Architecture
 
 - `qml/harbour-asteroid-horizon.qml`: the Silica `ApplicationWindow` and the cover (both angles).
-- `qml/pages/LevelPage.qml` (about 520 lines): a Silica `Page`. Accelerometer smoothing, pitch and roll, the user zero, freeze, the axis locks, the range, horizon mode (on above 60° of pitch, off within 20° of flat), the brightness, and the camera view: a `Camera` and a `VideoOutput` that fade in over the ambience in horizon mode.
+- `qml/pages/LevelPage.qml` (about 530 lines): a Silica `Page`. Accelerometer smoothing, pitch and roll, the user zero, freeze, the axis locks, the range, horizon mode (on above 60° of pitch, off within 20° of flat: `horizonEnterDeg`, `horizonExitDeg`), the brightness, and the camera view: a `Camera` and a `VideoOutput` that fade in over the ambience in horizon mode.
 - Packaging: pure QML, no binary. `Exec=sailfish-qml harbour-asteroid-horizon` (package `libsailfishapp-launcher`), the `.pro` is `TEMPLATE = aux` with plain `INSTALLS`, and the spec is `BuildArch: noarch` with an xz payload (rpm 4.14 on SailfishOS 3.4 can not unpack the zstd of newer SDKs).
 
 ## Read these first
@@ -29,14 +29,17 @@ The port was written by an LLM (Claude), directed and tested by the author, who 
 
 Packaging.
 
+- The X and Y tick `Repeater`s and the two lock `IconButton`s in `LevelPage.qml` are mirror copies of each other; folding them was left for a time the file is touched anyway.
+
 ## Worth questioning
 
 - While the camera runs, SailfishOS pauses other audio (music in the browser, for example), even when the picture is not shown. The cost of instant switching is noted in the release text.
-- The brightness is restored only on a clean exit (as in Pulsar). `org.nemomobile.systemsettings` keeps it out of the Jolla Store.
-- Permissions: `Sensors;Camera`. Camera alone would cover the sensors; both are listed for clarity.
+- The brightness is restored only on a clean exit (`Component.onDestruction`, as in Pulsar); a killed app leaves it at maximum. Restoring it whenever the app leaves the screen would change what the user sees, so it waits for the author's decision. `org.nemomobile.systemsettings` keeps the app out of the Jolla Store; the author plans a store build without the brightness control.
+- No i18n yet: the six texts (Horizon, Scale, Freeze, Range and the two mode hints) are plain strings, and the `.pro` has no translation build.
+- Permissions: `Sensors;Camera`. Camera alone would cover the sensors, and the Jolla Store refuses Sensors; dropping it needs a sandboxed check on a phone that the accelerometer still reads.
 
 ## How it was tested
 
-By the author, by playing it on a Jolla C2 (SailfishOS 5.1), the Jolla Tablet (4.6, x86) and a Jolla 1 (3.4, 32-bit ARM), with the same noarch package on all three. Before each handover, the LLM checked builds, package contents and start logs on those devices.
+The author used both modes of 1.3.0 on a Jolla C2 (SailfishOS 5.1), set the layout there and recorded the tilt data the switching rule is based on; 1.3.0 was not checked on the Jolla Tablet (4.6) or the Jolla 1 (3.4). 1.2.0, the same app with the watch interface, was installed and started without QML warnings on all three. The checks of each version are in its commit message and README section.
 
-There are no automated tests; the on-device checks are listed in the commit messages.
+`tests/test_static.py` reads the sources without building: qmllint, the Qt 5.6 syntax traps, licence headers, the packaging names and the README's install line against the spec. Run it with `python3 -m pytest -q tests/`.
