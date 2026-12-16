@@ -17,7 +17,8 @@ The port was written by an LLM (Claude), directed and tested by the author, who 
 ## Architecture
 
 - `qml/harbour-asteroid-horizon.qml`: the Silica `ApplicationWindow` and the cover (both angles).
-- `qml/pages/LevelPage.qml` (about 530 lines): a Silica `Page`. Accelerometer smoothing, pitch and roll, the user zero, freeze, the axis locks, the range, horizon mode (on above 60° of pitch, off within 20° of flat: `horizonEnterDeg`, `horizonExitDeg`), the brightness, and the camera view: a `Camera` and a `VideoOutput` that fade in over the ambience in horizon mode.
+- `qml/pages/LevelPage.qml` (about 530 lines): a Silica `Page`. Accelerometer smoothing, pitch and roll, the user zero, freeze, the axis locks, the range, horizon mode (on above 60° of pitch, off within 20° of flat: `horizonEnterDeg`, `horizonExitDeg`), the display kept on, and the camera view: a `Camera` and a `VideoOutput` that fade in over the ambience in horizon mode.
+- `qml/pages/Brightness.qml`: full brightness while the app runs, restored on close (`org.nemomobile.systemsettings`); replaced by `store/Brightness.qml` in the Jolla Store build.
 - Packaging: pure QML, no binary. `Exec=sailfish-qml harbour-asteroid-horizon` (package `libsailfishapp-launcher`), the `.pro` is `TEMPLATE = aux` with plain `INSTALLS`, and the spec is `BuildArch: noarch` with an xz payload (rpm 4.14 on SailfishOS 3.4 can not unpack the zstd of newer SDKs).
 
 ## Read these first
@@ -34,7 +35,7 @@ Packaging.
 ## Worth questioning
 
 - While the camera runs, SailfishOS pauses other audio (music in the browser, for example), even when the picture is not shown. The cost of instant switching is noted in the release text.
-- The brightness is restored only on a clean exit (`Component.onDestruction`, as in Pulsar); a killed app leaves it at maximum. Restoring it whenever the app leaves the screen would change what the user sees, so it waits for the author's decision. `org.nemomobile.systemsettings` keeps the app out of the Jolla Store; the author plans a store build without the brightness control.
+- The brightness is restored only on a clean exit (`Component.onDestruction`, as in Pulsar); a killed app leaves it at maximum. Restoring it whenever the app leaves the screen would change what the user sees, so it waits for the author's decision. `org.nemomobile.systemsettings` is refused by the Jolla Store, so the store build (`mb2 build -- --with store`) installs `store/Brightness.qml`, an empty item, in place of `qml/pages/Brightness.qml` and drops the systemsettings requirement.
 - No i18n yet: the six texts (Horizon, Scale, Freeze, Range and the two mode hints) are plain strings, and the `.pro` has no translation build.
 - Permissions: `Sensors;Camera`. Camera alone would cover the sensors, and the Jolla Store refuses Sensors; dropping it needs a sandboxed check on a phone that the accelerometer still reads.
 

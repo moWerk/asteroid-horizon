@@ -19,7 +19,6 @@ import QtQuick 2.6
 import QtSensors 5.2
 import QtMultimedia 5.6
 import Sailfish.Silica 1.0
-import org.nemomobile.systemsettings 1.0
 import Nemo.KeepAlive 1.2
 
 Page {
@@ -147,24 +146,11 @@ Page {
         }
     }
 
-    // --- Display: full brightness while the app runs, restored when it closes ---
-    property int startBrightness: -1
-
+    // --- Display: kept on while the app is in front; full brightness while it runs
+    // (not in the Jolla Store build, see Brightness.qml) ---
     DisplayBlanking { preventBlanking: Qt.application.active }
 
-    Component.onDestruction: {
-        if (startBrightness !== -1)
-            displaySettings.brightness = startBrightness
-    }
-
-    DisplaySettings {
-        id: displaySettings
-        onBrightnessChanged: {
-            if (root.startBrightness !== -1) return
-            root.startBrightness = brightness
-            brightness = maximumBrightness
-        }
-    }
+    Brightness { }
 
     // =========================================================
     // Camera — the background in horizon mode

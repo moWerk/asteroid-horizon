@@ -7,8 +7,9 @@ Name=Horizon
 Comment=A precision level and angle meter
 
 [X-Sailjail]
-# Sandboxed. The app reads the accelerometer (Sensors), shows the back camera
-# as background when held upright (Camera) and sets the display brightness while it runs.
+# Sandboxed. The app reads the accelerometer and shows the back camera as background when
+# held upright: the Camera permission covers both (it includes the motion sensors; Sensors
+# itself is not allowed in the Jolla Store). The GitHub build also raises the display brightness.
 OrganizationName=net.mowerk
 ApplicationName=harbour-asteroid-horizon
-Permissions=Sensors;Camera
+Permissions=Camera

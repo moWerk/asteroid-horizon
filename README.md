@@ -61,12 +61,16 @@ The `sailfishos` branch is the SailfishOS version, built for Sailfish OS
 5.1 on aarch64 and run on a Jolla C2. Since 1.3.0 the controls are
 SailfishOS's own (see below).
 
-- The app reads the accelerometer, so it asks once for the Sensors
-  permission when it is started from the app grid (sandbox).
-- The brightness is raised to maximum while the app runs and set back
-  when it closes normally, as on the watch. If the app is killed, the
-  brightness stays at maximum.
-- Install: `devel-su pkcon install-local harbour-asteroid-horizon-1.3.0-1.noarch.rpm`
+- The app reads the accelerometer and shows the back camera in horizon
+  mode, so it asks once for camera access when it is started from the app
+  grid (sandbox): on SailfishOS the Camera permission includes the motion
+  sensors (the Sensors permission is not allowed in the Jolla Store).
+- This build raises the brightness to maximum while the app runs and sets
+  it back when it closes normally, as on the watch. If the app is killed,
+  the brightness stays at maximum. The Jolla Store version leaves the
+  brightness alone (the store does not allow apps to set it); it is built
+  with `mb2 -t SailfishOS-5.1.0.11-aarch64 build -- --with store`.
+- Install: `devel-su pkcon install-local harbour-asteroid-horizon-1.4.0-1.noarch.rpm`
 - Build: `mb2 -t SailfishOS-5.1.0.11-aarch64 build` with the Sailfish
   Platform SDK.
 
